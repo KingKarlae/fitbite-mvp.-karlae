@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/bottom-nav"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useToast } from "@/hooks/use-toast"
+import { usePoints } from "@/hooks/use-points"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 
@@ -16,6 +17,7 @@ interface FoodItem {
 
 export default function PricesPage() {
   const { toast } = useToast()
+  const { addPoints } = usePoints()
   const [foodItems, setFoodItems] = useState<FoodItem[]>([
     { id: 1, name: "Eggs (tray of 30)", currentPrice: 450 },
     { id: 2, name: "Sukuma Wiki (bunch)", currentPrice: 20 },
@@ -38,6 +40,7 @@ export default function PricesPage() {
       title: "Prices Updated Successfully ✅",
       description: "Your local food prices have been saved.",
     })
+    addPoints(10, "Updated local food prices")
   }
 
   return (
